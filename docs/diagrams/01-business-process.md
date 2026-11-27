@@ -17,8 +17,10 @@ flowchart LR
   LIST --> ACT
   ACT -->|"add with empty name or URL"| REF["refused, list unchanged"]
   ACT -->|"add ok: trimmed, no URL format check"| SAVE["write list to localStorage"]
-  ACT -->|"remove"| SAVE
-  SAVE -->|"write throws"| MEM
+  ACT -->|"remove: saved at once, before Undo"| SAVE
+  SAVE -->|"write throws, e.g. storage full"| KEEP["list kept in memory: change shows this page only, lost on reload"]
+  ACT -->|"remove"| UNDO["Undo toast: Undo restores removed links in place and saves again"]
+  ACT -->|"list empty, no search"| RST["Restore examples: bring back the 2 samples"]
   AG["Caller POST /api/mcp"] --> MCP["JSON-RPC: get_seed_routes, get_by_id, search over SAMPLE routes only"]
   MCP -->|"unknown tool or method, bad JSON"| ERR["JSON-RPC error"]
   ERRS["Browser or server error"] --> SEN["Sentry, errors only, only when NEXT_PUBLIC_SENTRY_DSN is set"]
