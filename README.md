@@ -4,7 +4,7 @@ A local list of app deep link routes: two sample routes, a form to add one (name
 search over name, URL and state, copy-to-clipboard and remove. The list is kept in this browser's `localStorage`.
 It is a notebook for route patterns, not a link router.
 
-Live: https://deeplinks.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://deeplinks.bookchaowalit.com (Vercel Git deploy: a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does not do
 

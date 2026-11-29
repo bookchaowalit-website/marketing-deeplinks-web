@@ -33,10 +33,7 @@ A portfolio visitor, or a developer jotting down which app routes should be addr
 ## Live URL and deploy state
 
 - Live: https://deeplinks.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-deeplinks-frontend` is deployed only by CLI. Last production deployment:
-  2026-10-23 (CLI, commit 3cd3630, the Next 16.4.2 CVE patch). Its Git link names the old repository
-  (`bookchaowalit/bookchaowalit-deeplinks-frontend`), so a push to `main` does not deploy: the live site lags `main`
-  (no Sentry, old template MCP route) until the owner reconnects Vercel Git to this repository (owner action D9).
+- The Vercel project `bookchaowalit-deeplinks-frontend` is Git-linked to this repository (production branch `main`), so a push to `main` starts a production deploy (production updates once the build succeeds) (verified 2026-11-28 via the Vercel API). Production was at commit d3f82d2 (main HEAD, deployed via Vercel Git) on that date.
 - `NEXT_PUBLIC_SENTRY_DSN` is set on the Vercel project (Sentry project `marketing-deeplinks-web`, org
   `personal-yu0`).
 
